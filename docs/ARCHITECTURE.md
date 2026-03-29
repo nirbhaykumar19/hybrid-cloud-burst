@@ -231,15 +231,7 @@ Local VM          Monitor         Trigger Script    GCP API         MIG
 - Electricity for running host machine
 - VirtualBox: Free
 
-### GCP Costs (us-central1)
-| Resource | Quantity | Hours/Month | Unit Cost | Monthly Cost |
-|----------|----------|-------------|-----------|--------------|
-| e2-micro | 1 (idle) | 0 | $0.00838/hr | $0.00 |
-| e2-micro | 1 (24/7) | 730 | $0.00838/hr | $6.12 |
-| e2-micro | 1 (1hr/day) | 30 | $0.00838/hr | $0.25 |
-| Boot Disk 10GB | 1 | 730 | $0.04/GB/mo | $0.40 |
-
-**Recommended Usage:** MIG at size 0 when idle = ~$0.40/month
+ MIG at size 0 when idle = ~$0.40/month
 
 ## Performance Characteristics
 
@@ -260,35 +252,3 @@ Local VM          Monitor         Trigger Script    GCP API         MIG
 - Flask response time: 100-200ms (cloud, from internet)
 - Network latency: Variable based on location
 
-## Failure Modes and Recovery
-
-### Monitor Crash
-- **Detection:** Manual observation or process monitoring
-- **Recovery:** Restart monitor script
-- **Prevention:** Use systemd service for auto-restart
-
-### GCP API Failure
-- **Symptom:** Trigger script returns error
-- **Recovery:** Check gcloud authentication, retry
-- **Prevention:** Implement retry logic with exponential backoff
-
-### Cloud Instance Failure
-- **Detection:** Health check endpoint failure
-- **Recovery:** MIG automatically replaces failed instances
-- **Prevention:** Use GCP autoscaling with health checks
-
-### Network Connectivity Loss
-- **Symptom:** Cannot reach GCP API
-- **Recovery:** Restore internet connectivity
-- **Impact:** Cannot scale out, local app continues serving
-
-## Future Enhancements
-
-1. **Multi-Cloud Support:** Add AWS, Azure burst capabilities
-2. **Load Balancing:** Distribute traffic between local and cloud
-3. **Stateful Migration:** Transfer application state to cloud
-4. **Advanced Metrics:** Monitor application-specific KPIs
-5. **Auto Scale-In:** Automatically reduce MIG size when load decreases
-6. **Alerting:** Integrate with monitoring solutions (Prometheus, etc.)
-7. **Container Support:** Use Docker/Kubernetes for consistency
-8. **CI/CD Integration:** Automated deployment and testing
